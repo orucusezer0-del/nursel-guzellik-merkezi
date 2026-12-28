@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nursel Güzellik Merkezi | Lüks Bakım, Estetik &amp; E-Ticaret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --surface: #131317;
+      --surface-2: #1b1b21;
+      --gold: #d4af37;
+      --gold-light: #f1d97a;
+      --gold-dark: #9c7a1c;
+      --text: #f5f2ea;
+      --muted: #b3ada0;
+      --border: rgba(212, 175, 55, 0.24);
+      --danger: #e05a5a;
+      --success: #38b27c;
+      --radius: 14px;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand-font { font-family: 'Playfair Display', serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .topbar {
+      background: linear-gradient(90deg, #161208, #2a210c, #161208);
+      border-bottom: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(11, 11, 13, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand span {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--gold-light); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-dark));
+      color: #111;
+      border: none;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; border-color: var(--gold); color: var(--gold-light); }
+    .badge-count {
+      background: var(--gold);
+      color: #111;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 56px 20px 40px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      color: var(--gold-light);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.12;
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 60ch; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat-card strong {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gold-light);
+    }
+    .stat-card span { font-size: 0.84rem; color: var(--muted); }
+
+    .hero-panel {
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.2), transparent 60%), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .hero-panel h3 { color: var(--gold-light); font-size: 1.35rem; margin-bottom: 10px; }
+    .hero-panel ul { list-style: none; display: grid; gap: 10px; margin: 16px 0 22px; }
+    .hero-panel li { font-size: 0.92rem; color: var(--text); display: flex; gap: 8px; }
+    .hero-panel li::before { content: "✦"; color: var(--gold); }
+
+    section { max-width: 1240px; margin: 0 auto; padding: 48px 20px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+    .section-head p { color: var(--muted); max-width: 56ch; font-size: 0.95rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .service-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold-light);
+    }
+    .service-card h3 { font-size: 1.22rem; margin: 4px 0 6px; }
+    .service-card p { color: var(--muted); font-size: 0.9rem; }
+    .service-meta { font-size: 0.82rem; color: var(--gold); }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .chip.active, .chip:hover {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .search-sort { display: flex; flex-wrap: wrap; gap: 8px; }
+    .input, select, textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    .search-sort .input { width: 220px; }
+    .search-sort select { width: 175px; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 18px;
+    }
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .product-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .product-cat { font-size: 0.76rem; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; }
+    .fav-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .fav-btn.active { background: var(--gold); color: #111; }
+    .product-card h3 { font-size: 1.15rem; }
+    .product-card p { color: var(--muted); font-size: 0.88rem; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--gold-light); }
+    .rating { font-size: 0.82rem; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .panel h3 { font-size: 1.35rem; margin-bottom: 8px; color: var(--gold-light); }
+    .panel p.sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
+    .form-grid { display: grid; gap: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .check-label { display: flex; align-items: flex-start; gap: 8px; font-size: 0.84rem; color: var(--muted); }
+    .check-label input { width: auto; margin-top: 3px; }
+    .feedback { margin-top: 10px; font-size: 0.88rem; color: var(--success); min-height: 20px; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #08080a;
+      padding: 40px 20px 28px;
+      margin-top: 24px;
+    }
+    .footer-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    footer h4 { color: var(--gold-light); margin-bottom: 10px; font-size: 1.05rem; }
+    footer p, footer button.link-btn {
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: block;
+      margin-bottom: 6px;
+      background: none;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      padding: 0;
+    }
+    footer button.link-btn:hover { color: var(--gold-light); }
+    .pay-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pay-badges span {
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+    }
+    .copyright {
+      max-width: 1240px;
+      margin: 24px auto 0;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 90;
+      display: none;
+      justify-content: flex-end;
+    }
+    .modal-backdrop { justify-content: center; align-items: center; padding: 16px; }
+    .drawer-backdrop.open, .modal-backdrop.open { display: flex; }
+    .drawer {
+      width: min(430px, 100%);
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .modal {
+      width: min(560px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .drawer-head, .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .ship-bar {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    .ship-track {
+      height: 7px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .ship-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      width: 0%;
+      transition: width 0.25s;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .qty-box { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+    .qty-box button {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .coupon-row { display: flex; gap: 8px; }
+    .summary-line { display: flex; justify-content: space-between; font-size: 0.92rem; margin: 4px 0; }
+    .summary-total { font-weight: 700; font-size: 1.08rem; color: var(--gold-light); border-top: 1px solid var(--border); padding-top: 8px; margin-top: 8px; }
+
+    @media (max-width: 900px) {
+      .hero, .two-col { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+      .search-sort .input, .search-sort select { width: 100%; }
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    1.500 TL üzeri ürün siparişlerinde <strong>Ücretsiz Kargo</strong> · İlk siparişte <strong>NURSEL10</strong> koduyla %10 indirim
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">
+        <strong>NURSEL GÜZELLİK MERKEZİ</strong>
+        <span>Estetik · Bakım · E-Ticaret</span>
+      </a>
+      <nav>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#estetik">Estetik</a>
+        <a href="#magaza">Mağaza</a>
+        <a href="#randevu">Randevu &amp; Arama</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" type="button" onclick="openBookingModal()">Randevu Al</button>
+        <button class="btn" type="button" onclick="toggleFavFilter()">Favoriler <span class="badge-count" id="favCount">0</span></button>
+        <button class="btn btn-gold" type="button" onclick="openCart()">Sepet <span class="badge-count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Kişiye Özel Protokol &amp; Profesyonel Ürünler</span>
+        <h1>Uzman Dokunuşla <em>Işıltılı Cilt</em> ve Kusursuz Stil</h1>
+        <p>
+          Nursel Güzellik Merkezi'nde medikal cilt bakımı, kalıcı makyaj, lazer ve iğneli epilasyon,
+          manikür-pedikür ve saç tasarım hizmetlerini tek platformda keşfedin; seans sonrası bakım
+          ürünlerini doğrudan sepetinize ekleyin.
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-gold" type="button" onclick="openBookingModal()">Hemen Randevu Al</button>
+          <a class="btn btn-outline" href="#magaza">Ürünleri İncele</a>
+          <a class="btn" href="#randevu">Geri Arama Talep Et</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <strong>8+ Yıl</strong>
+            <span>Sektör Tecrübesi</span>
+          </div>
+          <div class="stat-card">
+            <strong>14.500+</strong>
+            <span>Mutlu Danışan</span>
+          </div>
+          <div class="stat-card">
+            <strong>%99,2</strong>
+            <span>Memnuniyet Oranı</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <h3>Nursel Bakım Modeli</h3>
+        <p style="color:var(--muted);font-size:0.9rem;">
+          Her işlem öncesinde cilt/tırnak analizi yapıyor, hijyen standartlarından ödün vermeden
+          ev devam rutininizi planlıyoruz.
+        </p>
+        <ul>
+          <li>Ücretsiz ön konsültasyon ve kişiye özel seans planı</li>
+          <li>Lazer epilasyon, iğneli epilasyon ve kalıcı makyaj uzmanlığı</li>
+          <li>Protez tırnak, medikal pedikür ve keratin saç tasarımı</li>
+          <li>Aynı gün kargo hazırlıklı profesyonel bakım koleksiyonu</li>
+        </ul>
+        <button class="btn btn-gold" style="width:100%;" type="button" onclick="openCallbackFocus()">Uzmanımız Sizi Arasın</button>
+      </aside>
+    </section>
+
+    <section id="hizmetler">
+      <div class="section-head">
+        <div>
+          <h2>Bakım &amp; Cihaz Hizmetlerimiz</h2>
+          <p>Günlük ışıltı, kalıcı form ve konforlu uygulama için öne çıkan bakım protokolleri.</p>
+        </div>
+        <button class="btn btn-outline" type="button" onclick="openBookingModal()">Seans Planla</button>
+      </div>
+      <div class="services-grid" id="careServicesGrid"></div>
+    </section>
+
+    <section id="estetik">
+      <div class="section-head">
+        <div>
+          <h2>Estetik &amp; Uzman Uygulamalar</h2>
+          <p>Bölgesel denge, kaş-dudak mimarisi ve cilt yenileme odaklı özel işlemler.</p>
+        </div>
+      </div>
+      <div class="services-grid" id="aestheticServicesGrid"></div>
+    </section>
+
+    <section id="magaza">
+      <div class="section-head">
+        <div>
+          <h2>E-Ticaret Bakım Koleksiyonu</h2>
+          <p>7 kategori, canlı arama, favoriler ve <strong>NURSEL10</strong> indirim koduyla seans sonrası ürünlerinizi sipariş edin.</p>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="chips" id="categoryChips"></div>
+        <div class="search-sort">
+          <input class="input" id="searchInput" type="search" placeholder="Ürün veya içerik ara..." oninput="renderProducts()" />
+          <select id="sortSelect" onchange="renderProducts()">
+            <option value="featured">Öne Çıkanlar</option>
+            <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+            <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            <option value="rating">En Yüksek Puan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section id="randevu">
+      <div class="two-col">
+        <div class="panel">
+          <h3>Online Randevu Talebi</h3>
+          <p class="sub">İstediğiniz hizmeti, tarihi ve saat aralığını seçin; ekibimiz teyit için dönüş yapsın.</p>
+          <form class="form-grid" id="inlineBookingForm" onsubmit="submitBooking(event, 'inlineBookingFeedback')">
+            <div class="form-row">
+              <input class="input" type="text" name="name" placeholder="Ad Soyad *" required />
+              <input class="input" type="tel" name="phone" placeholder="Telefon (05xx...) *" required />
+            </div>
+            <div class="form-row">
+              <select name="service" required>
+                <option value="">Hizmet Seçiniz *</option>
+                <option>Lazer Epilasyon</option>
+                <option>İğneli Epilasyon</option>
+                <option>Kalıcı Makyaj (Microblading / Dudak)</option>
+                <option>Manikür &amp; Pedikür / Protez Tırnak</option>
+                <option>Saç Tasarım &amp; Keratin Bakım</option>
+                <option>Hydra Cilt Bakımı</option>
+              </select>
+              <input class="input" type="date" name="date" required />
+            </div>
+            <textarea rows="3" name="note" placeholder="Notunuz (isteğe bağlı)"></textarea>
+            <label class="check-label">
+              <input type="checkbox" required />
+              <span>KVKK Aydınlatma Metni ve Randevu Bilgilendirmesini okudum, kabul ediyorum.</span>
+            </label>
+            <button class="btn btn-gold" type="submit">Randevu Talebini Gönder</button>
+            <div class="feedback" id="inlineBookingFeedback"></div>
+          </form>
+        </div>
+
+        <div class="panel" id="callbackPanel">
+          <h3>Hızlı Geri Arama Talep Et</h3>
+          <p class="sub">Paket fiyatları, seans sayısı veya ürün seçimi hakkında uzmanımız sizi arasın.</p>
+          <form class="form-grid" id="callbackForm" onsubmit="submitCallback(event)">
+            <input class="input" type="text" name="name" placeholder="Ad Soyad *" required />
+            <input class="input" type="tel" name="phone" placeholder="İletişim Numarası *" required />
+            <select name="topic" required>
+              <option value="">Konu Seçiniz *</option>
+              <option>Randevu Talebi</option>
+              <option>Paket &amp; Fiyat Bilgisi</option>
+              <option>E-Ticaret Sipariş Desteği</option>
+              <option>Şikayet / Öneri</option>
+            </select>
+            <label class="check-label">
+              <input type="checkbox" required />
+              <span>Gizlilik Politikasını okudum ve geri arama yapılmasını kabul ediyorum.</span>
+            </label>
+            <button class="btn btn-outline" type="submit">Geri Arama Talep Et</button>
+            <div class="feedback" id="callbackFeedback"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss">
+      <div class="section-head">
+        <div>
+          <h2>Sıkça Sorulan Sorular</h2>
+          <p>Uygulamalar, seans süreleri ve kargo/iade süreçleri hakkında kısa yanıtlar.</p>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <div>
+        <h4>Nursel Güzellik Merkezi</h4>
+        <p>Siyah &amp; altın zarafetiyle estetik, tırnak, saç tasarımı ve seçkin bakım ürünleri.</p>
+        <p>Tel: +90 850 000 00 00</p>
+        <p>E-posta: destek@nurselguzellik.com.tr</p>
+      </div>
+      <div>
+        <h4>Hızlı Bağlantılar</h4>
+        <button class="link-btn" type="button" onclick="location.hash='#hizmetler'">Hizmetlerimiz</button>
+        <button class="link-btn" type="button" onclick="location.hash='#magaza'">E-Ticaret Mağazası</button>
+        <button class="link-btn" type="button" onclick="openBookingModal()">Online Randevu</button>
+        <button class="link-btn" type="button" onclick="location.hash='#sss'">S.S.S.</button>
+      </div>
+      <div>
+        <h4>Sözleşmeler &amp; Yasal</h4>
+        <button class="link-btn" type="button" onclick="openLegalModal('kvkk')">KVKK Aydınlatma Metni</button>
+        <button class="link-btn" type="button" onclick="openLegalModal('mesafeli')">Mesafeli Satış Sözleşmesi</button>
+        <button class="link-btn" type="button" onclick="openLegalModal('iade')">Teslimat, İptal ve İade Şartları</button>
+        <button class="link-btn" type="button" onclick="openLegalModal('gizlilik')">Gizlilik Politikası</button>
+      </div>
+      <div>
+        <h4>Güvenli Ödeme</h4>
+        <p>256-bit SSL korumalı alt yapı ve taksit seçenekleri.</p>
+        <div class="pay-badges">
+          <span>iyzico</span><span>VISA</span><span>Mastercard</span><span>Troy</span>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Nursel Güzellik Merkezi. Tüm hakları saklıdır.</div>
+  </footer>
+
+  <!-- Sepet Çekmecesi -->
+  <div class="drawer-backdrop" id="cartBackdrop" onclick="closeCart(event)">
+    <aside class="drawer" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <h3>Alışveriş Sepeti</h3>
+        <button class="btn" type="button" onclick="closeCart()">Kapat</button>
+      </div>
+      <div class="ship-bar">
+        <div id="shipText">1.500 TL üzeri ücretsiz kargo için 1.500 TL daha ekleyin.</div>
+        <div class="ship-track"><div class="ship-fill" id="shipFill"></div></div>
+      </div>
+      <div id="cartItems" style="display:grid;gap:10px;"></div>
+      <div class="coupon-row">
+        <input class="input" id="couponInput" type="text" placeholder="Kupon kodu (NURSEL10)" />
+        <button class="btn btn-outline" type="button" onclick="applyCoupon()">Uygula</button>
+      </div>
+      <div id="couponMsg" style="font-size:0.82rem;color:var(--gold-light);"></div>
+      <div>
+        <div class="summary-line"><span>Ara Toplam</span><span id="subtotalText">0 TL</span></div>
+        <div class="summary-line"><span>İndirim</span><span id="discountText">0 TL</span></div>
+        <div class="summary-line"><span>Kargo</span><span id="shippingText">99 TL</span></div>
+        <div class="summary-line summary-total"><span>Genel Toplam</span><span id="totalText">0 TL</span></div>
+      </div>
+      <button class="btn btn-gold" type="button" onclick="openCheckoutModal()">Siparişi Tamamla</button>
+    </aside>
+  </div>
+
+  <!-- Genel Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modalTitle">Detay</h3>
+        <button class="btn" type="button" onclick="closeModal()">Kapat</button>
+      </div>
+      <div id="modalBody" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const CARE_SERVICES = [
+      { id: "lazer", tag: "Cihaz Bakımı", title: "Lazer Epilasyon", desc: "Cilt fototipine uygun dalga boyu ile konforlu ve kalıcı tüy azaltma seansları.", meta: "Süre: 20-45 dk · Önerilen: 6-8 seans", productId: "p-lazer-jel" },
+      { id: "igneli", tag: "Hassas Bölge", title: "İğneli Epilasyon", desc: "Açık renkli veya ince kıllarda kıl köküne doğrudan odaklanan hassas uygulama.", meta: "Süre: 15-30 dk · Kişiye özel iğne", productId: "p-bariyer-krem" },
+      { id: "tirnak", tag: "El & Ayak", title: "Manikür, Pedikür & Protez Tırnak", desc: "Kuru manikür, medikal ayak bakımı, kalıcı oje ve dayanıklı protez tırnak mimarisi.", meta: "Süre: 60-90 dk · Steril set", productId: "p-kutikul-yagi" },
+      { id: "sac", tag: "Saç Tasarım", title: "Saç Tasarım & Keratin Bakım", desc: "Yüz hatlarına uygun kesim, fön, organik keratin ve parlaklık kazandıran bakım.", meta: "Süre: 45-120 dk · Isı koruma", productId: "p-keratin-serum" }
+    ];
+
+    const AESTHETIC_SERVICES = [
+      { id: "kalici", tag: "Kalıcı Makyaj", title: "Microblading & Pudralama Kaş", desc: "Altın oran ölçümüyle doğal kıl efekti veya yumuşak pudralama kaş tasarımı.", meta: "Süre: 90 dk · Rötuş dahil", productId: "p-kas-sabunu" },
+      { id: "dudak", tag: "Dudak Estetiği", title: "Aquarelle Dudak Renklendirme", desc: "Solgun dudak tonlarını dengeleyen, nem odaklı doğal pigment uygulaması.", meta: "Süre: 90 dk · Yatıştırıcı bakım", productId: "p-dudak-maske" },
+      { id: "hydra", tag: "Cilt Yenileme", title: "Hydra Dermabrazyon & Leke Bakımı", desc: "Vakumlu derin temizlik, peptid serum ve LED terapi ile aydınlık cilt görünümü.", meta: "Süre: 60 dk · Tüm cilt tipleri", productId: "p-hyaluron-serum" },
+      { id: "kirpik", tag: "Bakış Estetiği", title: "Kirpik Lifting & Laminasyon", desc: "Doğal kirpikleri kıvıran, keratinle besleyen ve hacim veren uygulama.", meta: "Süre: 50 dk · 6-8 hafta etki", productId: "p-kirpik-iksiri" }
+    ];
+
+    const CATEGORIES = ["Tümü", "Cilt Bakımı", "Lazer & Epilasyon", "Kalıcı Makyaj", "Tırnak Bakımı", "Saç Tasarım", "Kirpik & Kaş", "Setler"];
+
+    const PRODUCTS = [
+      { id: "p-hyaluron-serum", name: "Gold Peptid & Hyaluronik Serum", cat: "Cilt Bakımı", price: 890, rating: 4.9, desc: "Seans sonrası nem bariyerini destekleyen yoğun konsantre serum (30 ml)." },
+      { id: "p-lazer-jel", name: "Soğutucu Aloe & Panthenol Jel", cat: "Lazer & Epilasyon", price: 540, rating: 4.8, desc: "Epilasyon sonrası kızarıklık ve gerginliği yatıştıran ferahlatıcı jel." },
+      { id: "p-bariyer-krem", name: "Cica Onarıcı Bariyer Kremi", cat: "Lazer & Epilasyon", price: 680, rating: 4.9, desc: "Hassaslaşmış ciltler için seramid ve madecassoside içerikli krem." },
+      { id: "p-kas-sabunu", name: "Kaş Sabitleme & Besleyici Wax", cat: "Kalıcı Makyaj", price: 420, rating: 4.7, desc: "Microblading sonrası kaş formunu koruyan kalıntı bırakmayan formül." },
+      { id: "p-dudak-maske", name: "Velvet Dudak Onarıcı Maske", cat: "Kalıcı Makyaj", price: 390, rating: 4.8, desc: "Shea yağı ve E vitamini ile dudakları yumuşatan gece maskesi." },
+      { id: "p-kutikul-yagi", name: "Jojoba & Badem Kütikül Yağı", cat: "Tırnak Bakımı", price: 340, rating: 4.9, desc: "Protez tırnak ve manikür çevresini besleyen damlalıklı bakım yağı." },
+      { id: "p-keratin-serum", name: "İpek Keratin Uç Serumu", cat: "Saç Tasarım", price: 760, rating: 4.8, desc: "Kırıkları azaltan, 230°C'ye kadar ısı koruması sağlayan serum." },
+      { id: "p-kirpik-iksiri", name: "Biotin Kirpik & Kaş İksiri", cat: "Kirpik & Kaş", price: 610, rating: 4.7, desc: "Lifting sonrası kirpik tellerini güçlendiren peptitli serum." },
+      { id: "p-vip-set", name: "Nursel VIP Ev Devam Rutin Seti", cat: "Setler", price: 1690, rating: 5.0, desc: "Serum, bariyer kremi ve kütikül yağından oluşan özel kutulu set." }
+    ];
+
+    const FAQS = [
+      { q: "İşlemlere başlamadan önce konsültasyon yapılıyor mu?", a: "Evet. Cilt, tırnak veya saç yapınıza uygun protokolü belirlemek için ilk görüşmede ücretsiz analiz yapıyoruz." },
+      { q: "Lazer ve iğneli epilasyon seans aralıkları nedir?", a: "Bölgeye ve kıl döngüsüne göre genellikle 4 ila 8 hafta aralıklarla planlanır." },
+      { q: "1.500 TL üzeri siparişlerde kargo ücretsiz mi?", a: "Evet. Sepet tutarı 1.500 TL'ye ulaştığında kargo otomatik olarak ücretsiz hesaplanır." },
+      { q: "NURSEL10 indirim kodu nasıl kullanılır?", a: "Sepet çekmecesindeki kupon alanına NURSEL10 yazıp Uygula butonuna basarak %10 indirim alabilirsiniz." }
+    ];
+
+    const STORAGE_KEYS = { cart: "nursel_cart_v1", favs: "nursel_favs_v1" };
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || "[]");
+    let favs = JSON.parse(localStorage.getItem(STORAGE_KEYS.favs) || "[]");
+    let activeCategory = "Tümü";
+    let onlyFavs = false;
+    let couponDiscountRate = 0;
+
+    function formatTL(n) { return `${Math.round(n).toLocaleString("tr-TR")} TL`; }
+    function saveState() {
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+      localStorage.setItem(STORAGE_KEYS.favs, JSON.stringify(favs));
+    }
+
+    function renderServices() {
+      const renderCard = (s) => `
+        <article class="service-card">
+          <div>
+            <div class="service-tag">${s.tag}</div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <div>
+            <div class="service-meta" style="margin-bottom:10px;">${s.meta}</div>
+            <div class="card-actions">
+              <button class="btn btn-gold" type="button" onclick="openBookingModal('${s.title}')">Randevu Al</button>
+              <button class="btn" type="button" onclick="openServiceDetail('${s.id}')">Detaylı Bilgi</button>
+            </div>
+          </div>
+        </article>`;
+      document.getElementById("careServicesGrid").innerHTML = CARE_SERVICES.map(renderCard).join("");
+      document.getElementById("aestheticServicesGrid").innerHTML = AESTHETIC_SERVICES.map(renderCard).join("");
+    }
+
+    function renderChips() {
+      document.getElementById("categoryChips").innerHTML = CATEGORIES.map((c) => `
+        <button class="chip ${activeCategory === c && !onlyFavs ? "active" : ""}" type="button" onclick="selectCategory('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function selectCategory(cat) {
+      onlyFavs = false;
+      activeCategory = cat;
+      renderChips();
+      renderProducts();
+    }
+
+    function toggleFavFilter() {
+      onlyFavs = !onlyFavs;
+      renderChips();
+      renderProducts();
+      document.getElementById("magaza").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleFav(id) {
+      favs = favs.includes(id) ? favs.filter((x) => x !== id) : [...favs, id];
+      saveState();
+      updateBadges();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const sort = document.getElementById("sortSelect").value;
+      let list = PRODUCTS.filter((p) => {
+        const catOk = onlyFavs ? favs.includes(p.id) : (activeCategory === "Tümü" || p.cat === activeCategory);
+        const qOk = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+
+      document.getElementById("productsGrid").innerHTML = list.length ? list.map((p) => `
+        <article class="product-card">
+          <div>
+            <div class="product-top">
+              <span class="product-cat">${p.cat}</span>
+              <button class="fav-btn ${favs.includes(p.id) ? "active" : ""}" type="button" onclick="toggleFav('${p.id}')">${favs.includes(p.id) ? "♥" : "♡"}</button>
+            </div>
+            <h3 style="margin-top:8px;">${p.name}</h3>
+            <p style="margin-top:6px;">${p.desc}</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="price">${formatTL(p.price)}</span>
+              <span class="rating">★ ${p.rating.toFixed(1)}</span>
+            </div>
+            <div class="card-actions" style="margin-top:12px;">
+              <button class="btn btn-gold" style="flex:1;" type="button" onclick="addToCart('${p.id}')">Sepete Ekle</button>
+              <button class="btn" type="button" onclick="openQuickView('${p.id}')">İncele</button>
+            </div>
+          </div>
+        </article>
+      `).join("") : `<p style="color:var(--muted);">Filtreye uygun ürün bulunamadı.</p>`;
+    }
+
+    function addToCart(id) {
+      const found = cart.find((item) => item.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id, qty: 1 });
+      saveState();
+      updateCartUI();
+      openCart();
+    }
+
+    function changeQty(id, delta) {
+      const found = cart.find((item) => item.id === id);
+      if (!found) return;
+      found.qty += delta;
+      if (found.qty <= 0) cart = cart.filter((item) => item.id !== id);
+      saveState();
+      updateCartUI();
+    }
+
+    function applyCoupon() {
+      const code = (document.getElementById("couponInput").value || "").trim().toUpperCase();
+      const msg = document.getElementById("couponMsg");
+      if (code === "NURSEL10") {
+        couponDiscountRate = 0.10;
+        msg.textContent = "NURSEL10 kuponu uygulandı (%10 indirim).";
+      } else {
+        couponDiscountRate = 0;
+        msg.textContent = "Geçersiz kod. Deneme için NURSEL10 kullanabilirsiniz.";
+      }
+      updateCartUI();
+    }
+
+    function updateBadges() {
+      document.getElementById("favCount").textContent = favs.length;
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function updateCartUI() {
+      updateBadges();
+      const container = document.getElementById("cartItems");
+      let subtotal = 0;
+
+      if (!cart.length) {
+        container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">Sepetiniz şu an boş.</p>`;
+      } else {
+        container.innerHTML = cart.map((item) => {
+          const p = PRODUCTS.find((x) => x.id === item.id);
+          if (!p) return "";
+          subtotal += p.price * item.qty;
+          return `
+            <div class="cart-item">
+              <div>
+                <strong style="font-size:0.94rem;">${p.name}</strong>
+                <div style="font-size:0.84rem;color:var(--gold-light);">${formatTL(p.price)}</div>
+                <div class="qty-box">
+                  <button type="button" onclick="changeQty('${p.id}', -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button type="button" onclick="changeQty('${p.id}', 1)">+</button>
+                </div>
+              </div>
+              <div style="font-weight:600;font-size:0.92rem;">${formatTL(p.price * item.qty)}</div>
+            </div>`;
+        }).join("");
+      }
+
+      const threshold = 1500;
+      const pct = Math.min(100, (subtotal / threshold) * 100);
+      document.getElementById("shipFill").style.width = `${pct}%`;
+      document.getElementById("shipText").textContent = subtotal >= threshold
+        ? "Ücretsiz kargo hakkı kazandınız!"
+        : `1.500 TL üzeri ücretsiz kargo için ${formatTL(threshold - subtotal)} daha ekleyin.`;
+
+      const discount = subtotal * couponDiscountRate;
+      const shipping = subtotal === 0 || subtotal >= threshold ? 0 : 99;
+      const total = Math.max(0, subtotal - discount) + shipping;
+
+      document.getElementById("subtotalText").textContent = formatTL(subtotal);
+      document.getElementById("discountText").textContent = `-${formatTL(discount)}`;
+      document.getElementById("shippingText").textContent = shipping === 0 ? "Ücretsiz" : formatTL(shipping);
+      document.getElementById("totalText").textContent = formatTL(total);
+    }
+
+    function openCart() { document.getElementById("cartBackdrop").classList.add("open"); }
+    function closeCart(e) {
+      if (!e || e.target.id === "cartBackdrop") document.getElementById("cartBackdrop").classList.remove("open");
+    }
+
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+    function closeModal(e) {
+      if (!e || e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      openModal(p.name, `
+        <div class="product-cat" style="margin-bottom:8px;">${p.cat} · ★ ${p.rating.toFixed(1)}</div>
+        <p style="color:var(--muted);margin-bottom:14px;">${p.desc}</p>
+        <div class="price" style="margin-bottom:16px;">${formatTL(p.price)}</div>
+        <button class="btn btn-gold" style="width:100%;" type="button" onclick="addToCart('${p.id}'); closeModal();">Sepete Ekle</button>
+      `);
+    }
+
+    function openServiceDetail(id) {
+      const s = [...CARE_SERVICES, ...AESTHETIC_SERVICES].find((x) => x.id === id);
+      if (!s) return;
+      const linked = PRODUCTS.find((x) => x.id === s.productId);
+      openModal(s.title, `
+        <div class="service-tag" style="margin-bottom:8px;">${s.tag}</div>
+        <p style="color:var(--muted);margin-bottom:10px;">${s.desc}</p>
+        <p style="color:var(--gold-light);font-size:0.9rem;margin-bottom:16px;">${s.meta}</p>
+        <div class="card-actions">
+          <button class="btn btn-gold" type="button" onclick="closeModal(); openBookingModal('${s.title}');">Bu Hizmet İçin Randevu Al</button>
+          ${linked ? `<button class="btn btn-outline" type="button" onclick="addToCart('${linked.id}'); closeModal();">Bakım Ürünü: ${linked.name}</button>` : ""}
+        </div>
+      `);
+    }
+
+    function openBookingModal(preselected = "") {
+      openModal("Online Randevu Al", `
+        <form class="form-grid" onsubmit="submitBooking(event, 'modalBookingFeedback')">
+          <input class="input" type="text" name="name" placeholder="Ad Soyad *" required />
+          <input class="input" type="tel" name="phone" placeholder="Telefon (05xx...) *" required />
+          <input class="input" type="text" name="service" value="${preselected}" placeholder="Hizmet *" required />
+          <input class="input" type="date" name="date" required />
+          <textarea rows="2" name="note" placeholder="Ek not (isteğe bağlı)"></textarea>
+          <button class="btn btn-gold" type="submit">Randevuyu Onayla</button>
+          <div class="feedback" id="modalBookingFeedback"></div>
+        </form>
+      `);
+    }
+
+    function openCheckoutModal() {
+      if (!cart.length) {
+        alert("Sepetiniz boş.");
+        return;
+      }
+      closeCart();
+      openModal("Sipariş Tamamlama (Demo)", `
+        <form class="form-grid" onsubmit="completeDemoOrder(event)">
+          <input class="input" type="text" placeholder="Teslim Alacak Ad Soyad *" required />
+          <input class="input" type="tel" placeholder="Telefon Numarası *" required />
+          <textarea rows="2" placeholder="Teslimat Adresi *" required></textarea>
+          <button class="btn btn-gold" type="submit">Demo Siparişi Oluştur</button>
+          <div class="feedback" id="checkoutFeedback"></div>
+        </form>
+      `);
+    }
+
+    function completeDemoOrder(e) {
+      e.preventDefault();
+      cart = [];
+      couponDiscountRate = 0;
+      saveState();
+      updateCartUI();
+      document.getElementById("checkoutFeedback").textContent = "Sipariş kaydınız oluşturuldu (demo akış). Teşekkür ederiz!";
+    }
+
+    function submitBooking(e, targetId) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      document.getElementById(targetId).textContent = `${data.get("name")} için ${data.get("service")} (${data.get("date")}) randevu talebi alındı.`;
+      e.target.reset();
+    }
+
+    function submitCallback(e) {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      document.getElementById("callbackFeedback").textContent = `${data.get("name")} için "${data.get("topic")}" geri arama talebi kaydedildi.`;
+      e.target.reset();
+    }
+
+    function openCallbackFocus() {
+      document.getElementById("callbackPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openLegalModal(type) {
+      const texts = {
+        kvkk: "6698 sayılı KVKK kapsamında iletişim ve randevu verileriniz yalnızca hizmet sunumu amacıyla işlenir.",
+        mesafeli: "Mesafeli satış sözleşmesi uyarınca ürün açıklamaları, fiyat ve teslimat koşulları sipariş anında onaylanır.",
+        iade: "Açılmamış ve hijyen mührü bozulmamış e-ticaret ürünlerinde 14 gün içinde iade/değişim süreci uygulanır.",
+        gizlilik: "Tarayıcı depolaması (localStorage) yalnızca sepet ve favori tercihlerinizi korumak için kullanılır."
+      };
+      openModal("Bilgilendirme Metni", `<p style="color:var(--muted);">${texts[type] || ""}</p>`);
+    }
+
+    function renderFAQ() {
+      document.getElementById("faqList").innerHTML = FAQS.map((f, i) => `
+        <div class="faq-item ${i === 0 ? "open" : ""}">
+          <button class="faq-q" type="button" onclick="this.parentElement.classList.toggle('open')">
+            <span>${f.q}</span><span>+</span>
+          </button>
+          <div class="faq-a">${f.a}</div>
+        </div>
+      `).join("");
+    }
+
+    renderServices();
+    renderChips();
+    renderProducts();
+    renderFAQ();
+    updateCartUI();
+  </script>
+</body>
+</html>
